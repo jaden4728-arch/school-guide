@@ -1,576 +1,742 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17365d">
-  <title>우리 학교 안내</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17365d">
+<title>우리 학교 안내</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, "Noto Sans KR", sans-serif;
-      background: #f3f6fa;
-      color: #243247;
-    }
+body {
+  margin: 0;
+  font-family: Arial, "Noto Sans KR", sans-serif;
+  background: #f3f6fa;
+  color: #243247;
+}
 
-    header {
-      background: #17365d;
-      color: white;
-      padding: 28px 20px;
-      text-align: center;
-    }
+header {
+  background: #17365d;
+  color: white;
+  padding: 28px 15px;
+  text-align: center;
+}
 
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 25px;
-    }
+header h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
 
-    header p {
-      margin: 0;
-      color: #d9e5f4;
-      font-size: 14px;
-    }
+header p {
+  margin: 0;
+  color: #d9e5f4;
+  font-size: 14px;
+}
 
-    nav {
-      display: flex;
-      background: white;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      box-shadow: 0 2px 8px #00000012;
-    }
+nav {
+  display: flex;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px #00000012;
+}
 
-    nav button {
-      flex: 1;
-      border: none;
-      background: white;
-      padding: 15px 5px;
-      font-size: 14px;
-      color: #52647a;
-      font-weight: bold;
-    }
+nav button {
+  flex: 1;
+  border: none;
+  background: white;
+  padding: 15px 5px;
+  font-size: 14px;
+  color: #52647a;
+  font-weight: bold;
+}
 
-    nav button.active {
-      color: #17365d;
-      border-bottom: 3px solid #17365d;
-    }
+nav button.active {
+  color: #17365d;
+  border-bottom: 3px solid #17365d;
+}
 
-    main {
-      max-width: 750px;
-      margin: auto;
-      padding: 20px 15px 45px;
-    }
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 20px 15px 45px;
+}
 
-    .section {
-      display: none;
-    }
+.section {
+  display: none;
+}
 
-    .section.active {
-      display: block;
-    }
+.section.active {
+  display: block;
+}
 
-    .section-title {
-      font-size: 20px;
-      margin: 8px 0 15px;
-      color: #17365d;
-    }
+.section-title {
+  font-size: 21px;
+  color: #17365d;
+}
 
-    .description {
-      color: #718096;
-      font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
+.description {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+}
 
-    input, select {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #d7e0eb;
-      border-radius: 10px;
-      background: white;
-      font-size: 15px;
-      margin-bottom: 12px;
-    }
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d7e0eb;
+  border-radius: 10px;
+  background: white;
+  font-size: 15px;
+  margin: 12px 0;
+}
 
-    .card {
-      background: white;
-      border-radius: 12px;
-      padding: 17px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px #18365d0c;
-    }
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 17px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px #18365d0c;
+}
 
-    .card h3 {
-      margin: 0 0 10px;
-      font-size: 17px;
-      color: #17365d;
-    }
+.teacher-card {
+  cursor: pointer;
+  border: 1px solid #e2e9f1;
+}
 
-    .card p {
-      margin: 6px 0;
-      font-size: 14px;
-      color: #58677a;
-    }
+.teacher-card:active {
+  background: #eaf1fa;
+}
 
-    .tag {
-      display: inline-block;
-      background: #eaf1fa;
-      color: #24558c;
-      padding: 5px 9px;
-      border-radius: 20px;
-      font-size: 12px;
-      margin-bottom: 8px;
-    }
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: #17365d;
+}
 
-    .floor-button {
-      width: 100%;
-      padding: 16px;
-      margin-bottom: 9px;
-      background: white;
-      border: 1px solid #dce5ef;
-      border-radius: 10px;
-      text-align: left;
-      font-size: 16px;
-      font-weight: bold;
-      color: #17365d;
-    }
+.card p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #58677a;
+}
 
-    .floor-button:active {
-      background: #eaf1fa;
-    }
+.tag {
+  display: inline-block;
+  background: #eaf1fa;
+  color: #24558c;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
 
-    .facility-list {
-      line-height: 1.9;
-      padding-left: 20px;
-      font-size: 14px;
-      color: #58677a;
-    }
+.select-guide {
+  color: #3575b9;
+  font-size: 13px;
+  margin-top: 12px;
+}
 
-    .empty {
-      text-align: center;
-      padding: 25px 10px;
-      color: #8492a5;
-      background: white;
-      border-radius: 10px;
-      font-size: 14px;
-    }
+#selectedResult {
+  display: none;
+}
 
-    footer {
-      text-align: center;
-      color: #8793a2;
-      font-size: 12px;
-      padding: 20px;
-    }
+.map-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 9px;
+  border: 1px solid #dce5ef;
+  margin-top: 14px;
+}
 
-    @media (min-width: 600px) {
-      main {
-        padding-top: 28px;
-      }
+.location-highlight {
+  background: #eaf1fa;
+  border: 2px solid #3575b9;
+  color: #17365d;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  text-align: center;
+  font-weight: bold;
+}
 
-      header {
-        padding: 38px 20px;
-      }
-    }
-  </style>
+.back-button {
+  width: 100%;
+  border: none;
+  background: #17365d;
+  color: white;
+  padding: 14px;
+  border-radius: 9px;
+  font-size: 15px;
+  margin-top: 12px;
+}
+
+.empty {
+  text-align: center;
+  padding: 25px;
+  color: #8492a5;
+  background: white;
+  border-radius: 10px;
+}
+
+.floor-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.floor-button {
+  padding: 12px 3px;
+  background: white;
+  border: 1px solid #dce5ef;
+  border-radius: 9px;
+  font-weight: bold;
+  color: #17365d;
+}
+
+.floor-button.active {
+  background: #17365d;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  color: #8793a2;
+  font-size: 12px;
+  padding: 20px;
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>우리 학교 안내</h1>
-    <p>선생님 정보와 학교 시설을 편리하게 찾아보세요.</p>
-  </header>
+<header>
+  <h1>우리 학교 안내</h1>
+  <p>선생님을 검색하고 위치를 확인하세요.</p>
+</header>
 
-  <nav>
-    <button class="active" data-target="teachers">선생님 찾기</button>
-    <button data-target="offices">교무실 안내</button>
-    <button data-target="facilities">시설 안내</button>
-  </nav>
+<nav>
+  <button class="active" data-target="teachers">선생님 찾기</button>
+  <button data-target="facilities">시설 안내</button>
+</nav>
 
-  <main>
+<main>
 
-    <section id="teachers" class="section active">
-      <h2 class="section-title">선생님 찾기</h2>
-      <p class="description">
-        선생님 이름 또는 담당 과목을 입력해 검색할 수 있습니다.
-      </p>
+<section id="teachers" class="section active">
 
-      <input
-        type="search"
-        id="teacherSearch"
-        placeholder="이름 또는 과목 검색"
-      >
+  <h2 class="section-title">선생님 찾기</h2>
 
-      <select id="officeFilter">
-        <option value="전체">전체 교무실</option>
-        <option value="1학년 교무실">1학년 교무실</option>
-        <option value="2학년 교무실">2학년 교무실</option>
-        <option value="3학년 교무실">3학년 교무실</option>
-      </select>
+  <p class="description">
+    선생님 이름이나 담당 과목을 검색한 다음
+    원하는 선생님을 선택하세요.
+  </p>
 
-      <div id="teacherList"></div>
-    </section>
+  <input
+    type="search"
+    id="teacherSearch"
+    placeholder="선생님 이름 또는 과목 검색"
+  >
 
-    <section id="offices" class="section">
-      <h2 class="section-title">교무실 안내</h2>
-      <p class="description">
-        학년별 교무실 위치와 담당 선생님을 확인할 수 있습니다.
-      </p>
+  <div id="teacherList"></div>
 
-      <div id="officeList"></div>
-    </section>
+  <div id="selectedResult"></div>
 
-    <section id="facilities" class="section">
-      <h2 class="section-title">학교 시설 안내</h2>
-      <p class="description">
-        본관의 층을 선택하면 해당 층의 주요 시설을 확인할 수 있습니다.
-      </p>
+</section>
 
-      <div id="floorButtons"></div>
-      <div id="facilityResult"></div>
-    </section>
+<section id="facilities" class="section">
 
-  </main>
+  <h2 class="section-title">시설 안내</h2>
 
-  <footer>
-    학교 안내 웹사이트
-  </footer>
+  <p class="description">
+    본관 층을 선택해 해당 층의 배치도를 확인하세요.
+  </p>
 
-  <script>
-    // 선생님 정보
-    const teachers = [
-      {
-        name: "고진영",
-        subject: "일사",
-        office: "3 교무실",
-        location: "본관 5층"
-      },
-      {
-        name: "김창순",
-        subject: "화학",
-        office: "3 교무실",
-        location: "본관 5층"
-      },
-      {
-        name: "강상현",
-        subject: "운리",
-        office: "3 교무실",
-        location: "본관 5층"
-      },{
-        name: "주윤희",
-        subject: "윤리",
-        office: "3 교무실",
-        location: "본관 2층"
-      },{
-        name: "정경연",
-        subject: "영어",
-        office: "3 교무실",
-        location: "본관 5층"
-      },{
-        name: "정지연",
-        subject: "국어",
-        office: "3 교무실",
-        location: "본관 5층"
-      },{
-        name: "송승범",
-        subject: "수학",
-        office: "3 교무실",
-        location: "본관 5층"
-      },{
-        name: "박주연",
-        subject: "수학",
-        office: "3 교무실",
-        location: "본관 5층"
-      },
-      {
-        name: "박선경",
-        subject: "국어",
-        office: "3 교무실",
-        location: "본관 5층"
-      },
-      {
-        name: "이상헌",
-        subject: "정보",
-        office: "3 교무실",
-        location: "본관 5층"
-      },{
-        name: "정수연",
-        subject: "영어",
-        office: "3 교무실",
-        location: "본관 5층"
-      },{
-        name: "장성경",
-        subject: "지구 과학",
-        office: "3 교무실",
-        location: "본관 5층"
-      },{
-        name: "손혜원",
-        subject: "체육",
-        office: "3 교무실",
-        location: "본관 5층"
-      },{
-        name: "김규리",
-        subject: "체육",
-        office: "9 교무실",
-        location: "본관 5층"
-      },{
-        name: "박인숙",
-        subject: "음악",
-        office: "9 교무실",
-        location: "본관 5층"
-      },{
-        name: "이은경",
-        subject: "스포츠 생활",
-        office: "9 교무실",
-        location: "본관 5층"
-      },{
-        name: "최하연",
-        subject: "일본어",
-        office: "2 교무실",
-        location: "본관 4층"
-      },{
-        name: "한정원",
-        subject: "중국어",
-        office: "2 교무실",
-        location: "본관 4층"
-      },
-      {
-        name: "권인례",
-        subject: "윤리",
-        office: "2 교무실",
-        location: "본관 4층"
-      },{
-        name: "정은주",
-        subject: "일사",
-        office: "2 교무실",
-        location: "본관 4층"
-      },{
-        name: "장우혁",
-        subject: "영어",
-        office: "2 교무실",
-        location: "본관 4층"
-      },{
-        name: "홍정호",
-        subject: "물리",
-        office: "2 교무실",
-        location: "본관 4층"
-      },{
-        name: "한정원",
-        subject: "중국어",
-        office: "2 교무실",
-        location: "본관 4층"
-      },
-      {
-        name: "김지혜",
-        subject: "영어",
-        office: "2 교무실",
-        location: "본관 4층"
-      },{
-        name: "김하얀",
-        subject: "생명 과학",
-        office: "2 교무실",
-        location: "본관 4층"
-      },{
-        name: "한정원",
-        subject: "중국어",
-        office: "2 교무실",
-        location: "본관 4층"
-      },{
-        name: "한정원",
-        subject: "중국어",
-        office: "2 교무실",
-        location: "본관 4층"
-      },{
-        name: "한정원",
-        subject: "중국어",
-        office: "2 교무실",
-        location: "본관 4층"
-      },{
-        name: "한정원",
-        subject: "중국어",
-        office: "2 교무실",
-        location: "본관 4층"
-      },{
-        name: "한정원",
-        subject: "중국어",
-        office: "2 교무실",
-        location: "본관 4층"
-      },{
-        name: "홍길동",
-        subject: "수학",
-        office: "1학년 교무실",
-        location: "본관 2층"
-      },{
-        name: "홍길동",
-        subject: "수학",
-        office: "1학년 교무실",
-        location: "본관 2층"
-      },
-      {
-        name: "이영희",
-        subject: "과학",
-        office: "1학년 교무실",
-        location: "본관 2층"
-      },
-      {
-        name: "박민수",
-        subject: "국어",
-        office: "3학년 교무실",
-        location: "본관 4층"
-      }
-    ];
+  <div class="floor-buttons" id="floorButtons"></div>
 
-    // 학교 시설 정보
-    const facilities = {
-      1: ["교장실", "보건실"],
-      2: ["전환 교무실", "5 교무실", "중앙 교무실", "4 교무실"],
-      3: ["1 교무실", "6 교무실"],
-      4: ["2 교무실", "7 교무실", "8 교무실"],
-      5: ["9 교무실", "3 교무실"]
-    };
+  <div id="facilityResult"></div>
 
-    // 화면 전환
-    const navButtons = document.querySelectorAll("nav button");
+</section>
 
-    navButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        navButtons.forEach(item => {
-          item.classList.remove("active");
-        });
+</main>
 
-        button.classList.add("active");
+<footer>
+  학교 안내 웹사이트
+</footer>
 
-        document.querySelectorAll(".section").forEach(section => {
-          section.classList.remove("active");
-        });
+<script>
 
-        document.getElementById(button.dataset.target)
-          .classList.add("active");
+// =====================================
+// 1. 선생님 데이터
+// =====================================
+
+const teachers = [
+
+{name:"고진영",subject:"일사",office:"3교무실"},
+{name:"김창순",subject:"화학",office:"3교무실"},
+{name:"강상현",subject:"운리",office:"3교무실"},
+{name:"주윤희",subject:"윤리",office:"3교무실"},
+{name:"정경연",subject:"영어",office:"3교무실"},
+{name:"정지연",subject:"국어",office:"3교무실"},
+{name:"송승범",subject:"수학",office:"3교무실"},
+{name:"박주연",subject:"수학",office:"3교무실"},
+{name:"박선경",subject:"국어",office:"3교무실"},
+{name:"이상헌",subject:"정보",office:"3교무실"},
+{name:"정수연",subject:"영어",office:"3교무실"},
+{name:"장성경",subject:"지구 과학",office:"3교무실"},
+{name:"손혜원",subject:"체육",office:"3교무실"},
+
+{name:"김규리",subject:"체육",office:"9교무실"},
+{name:"박인숙",subject:"음악",office:"9교무실"},
+{name:"이은경",subject:"스포츠 생활",office:"9교무실"},
+
+{name:"최하연",subject:"일본어",office:"2교무실"},
+{name:"한정원",subject:"중국어",office:"2교무실"},
+{name:"권인례",subject:"윤리",office:"2교무실"},
+{name:"정은주",subject:"일사",office:"2교무실"},
+{name:"장우혁",subject:"영어",office:"2교무실"},
+{name:"홍정호",subject:"물리",office:"2교무실"},
+{name:"장두영",subject:"국어",office:"2교무실"},
+{name:"김지혜",subject:"영어",office:"2교무실"},
+{name:"김하얀",subject:"생명 과학",office:"2교무실"},
+{name:"김미리",subject:"국어",office:"2교무실"},
+{name:"김초희",subject:"역사",office:"2교무실"},
+{name:"이부영",subject:"수학",office:"2교무실"},
+{name:"이승연",subject:"화학",office:"2교무실"},
+
+{name:"신유준",subject:"역사",office:"7교무실"},
+{name:"김광희",subject:"체육",office:"7교무실"},
+{name:"하대빈",subject:"국어",office:"7교무실"},
+
+{name:"김은희",subject:"통합 과학",office:"8교무실"},
+{name:"류신호",subject:"물리",office:"8교무실"},
+{name:"이지연",subject:"일어",office:"8교무실"},
+
+{name:"김재은",subject:"기술",office:"5교무실"},
+{name:"강연수",subject:"한국사",office:"5교무실"},
+{name:"서정은",subject:"사문, 경제",office:"5교무실"},
+{name:"최규몬",subject:"언매, 현문감",office:"5교무실"},
+
+{name:"박상민",subject:"특수",office:"전환 교무실"},
+{name:"백인희",subject:"특수",office:"전환 교무실"},
+
+{name:"홍성은",subject:"생명과학",office:"중앙 교무실"},
+{name:"오중열",subject:"교감",office:"중앙 교무실"},
+{name:"조순정",subject:"통합사회",office:"중앙 교무실"},
+{name:"김시은",subject:"통합과학",office:"중앙 교무실"},
+{name:"송선우",subject:"통합수학",office:"중앙 교무실"},
+{name:"김정화",subject:"현문감, 화작",office:"중앙 교무실"},
+{name:"이만순",subject:"행정실부",office:"중앙 교무실"},
+{name:"류은숙",subject:"행정실부",office:"중앙 교무실"},
+
+{name:"송미종",subject:"영어",office:"4교무실"},
+{name:"기미애",subject:"수학",office:"4교무실"},
+{name:"한정아",subject:"영어",office:"4교무실"},
+{name:"김희선",subject:"지리",office:"4교무실"},
+{name:"김윤희",subject:"영어",office:"4교무실"},
+{name:"송희정",subject:"미술",office:"4교무실"},
+{name:"심인경",subject:"국어",office:"4교무실"},
+{name:"이지윤",subject:"가정",office:"4교무실"},
+{name:"남태상",subject:"음악",office:"4교무실"},
+{name:"홍희란",subject:"영어",office:"4교무실"},
+
+{name:"정금희",subject:"진로",office:"6교무실"},
+{name:"조아라",subject:"수학",office:"6교무실"},
+
+{name:"유희철",subject:"정보",office:"1교무실"},
+{name:"김소연",subject:"수학",office:"1교무실"},
+{name:"한지효",subject:"역사",office:"1교무실"},
+{name:"한진옥",subject:"통합과학",office:"1교무실"},
+{name:"배인",subject:"미술",office:"1교무실"},
+{name:"형진영",subject:"통합사회",office:"1교무실"},
+{name:"최수민",subject:"국어",office:"1교무실"},
+{name:"김민혜",subject:"영어",office:"1교무실"},
+{name:"김가현",subject:"국어",office:"1교무실"},
+{name:"이수영",subject:"정보",office:"1교무실"},
+{name:"최은경",subject:"통합사회",office:"1교무실"},
+{name:"강종균",subject:"체육",office:"1교무실"},
+{name:"박세진",subject:"수학",office:"1교무실"}
+
+];
+
+
+// =====================================
+// 2. 교무실 층 정보
+// =====================================
+
+const officeFloors = {
+
+"1교무실":3,
+"2교무실":4,
+"3교무실":5,
+"4교무실":2,
+"5교무실":2,
+"6교무실":3,
+"7교무실":4,
+"8교무실":4,
+"9교무실":5,
+"중앙 교무실":2,
+"전환 교무실":2
+
+};
+
+
+// =====================================
+// 3. 시설 데이터
+// =====================================
+
+const facilities = {
+
+1: [
+"행정실",
+"교장실",
+"보건실",
+"시설관리실",
+"당직실",
+"시청각실",
+"급식실",
+"학교운영위원회실",
+"학부모회실",
+"직원 휴게실",
+"분리수거장",
+"엘리베이터",
+"화장실",
+"현관"
+],
+
+2: [
+"기술가정실",
+"기술가정 준비실",
+"전환교육실1",
+"전환교육실2",
+"컴퓨터실",
+"평가관리실",
+"교과실",
+"도서실",
+"성지학당",
+"동아리실1",
+"동아리실2",
+"학생자치실",
+"5교무실",
+"중앙 교무실",
+"4교무실",
+"협의실",
+"방송실",
+"상담실",
+"남교사 휴게실",
+"여교사 휴게실",
+"엘리베이터",
+"화장실"
+],
+
+3: [
+"1학년 교실",
+"미술실",
+"교과실",
+"물리기학실",
+"화학실",
+"1교무실",
+"6교무실",
+"상담실",
+"청운관",
+"수업준비실",
+"엘리베이터",
+"화장실"
+],
+
+4: [
+"2학년 교실",
+"음악실",
+"생물실",
+"물리기학실",
+"화학실",
+"다목적실",
+"물품보관실",
+"2교무실",
+"7교무실",
+"8교무실",
+"상담실",
+"엘리베이터",
+"화장실"
+],
+
+5: [
+"3학년 교실",
+"3교무실",
+"9교무실",
+"상담실1",
+"상담실2",
+"대입자료실",
+"자료제작실",
+"엘리베이터",
+"화장실"
+]
+
+};
+
+
+// =====================================
+// 4. 화면 전환
+// =====================================
+
+const navButtons = document.querySelectorAll("nav button");
+
+navButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    navButtons.forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    document.querySelectorAll(".section")
+      .forEach(section =>
+        section.classList.remove("active")
+      );
+
+    document.getElementById(
+      button.dataset.target
+    ).classList.add("active");
+
+  });
+
+});
+
+
+// =====================================
+// 5. 선생님 검색
+// =====================================
+
+const teacherSearch =
+  document.getElementById("teacherSearch");
+
+const teacherList =
+  document.getElementById("teacherList");
+
+const selectedResult =
+  document.getElementById("selectedResult");
+
+
+function renderTeachers() {
+
+  const keyword =
+    teacherSearch.value.trim().toLowerCase();
+
+  const filtered = teachers.filter(teacher => {
+
+    return (
+      teacher.name.toLowerCase().includes(keyword) ||
+      teacher.subject.toLowerCase().includes(keyword)
+    );
+
+  });
+
+  selectedResult.style.display = "none";
+  teacherList.style.display = "block";
+
+  if (filtered.length === 0) {
+
+    teacherList.innerHTML =
+      '<div class="empty">검색 결과가 없습니다.</div>';
+
+    return;
+  }
+
+  teacherList.innerHTML = filtered.map((teacher, index) => {
+
+    return `
+      <div class="card teacher-card"
+           data-index="${teachers.indexOf(teacher)}">
+
+        <span class="tag">${teacher.office}</span>
+
+        <h3>${teacher.name} 선생님</h3>
+
+        <p>담당 과목: ${teacher.subject}</p>
+
+        <div class="select-guide">
+          터치하여 위치 확인하기 →
+        </div>
+
+      </div>
+    `;
+
+  }).join("");
+
+  teacherList.querySelectorAll(".teacher-card")
+    .forEach(card => {
+
+      card.addEventListener("click", () => {
+
+        const index = Number(card.dataset.index);
+
+        showTeacherLocation(teachers[index]);
+
       });
+
     });
 
-    // 선생님 검색
-    const teacherSearch =
-      document.getElementById("teacherSearch");
+}
 
-    const officeFilter =
-      document.getElementById("officeFilter");
+teacherSearch.addEventListener(
+  "input",
+  renderTeachers
+);
 
-    function renderTeachers() {
-      const keyword = teacherSearch.value.trim().toLowerCase();
-      const selectedOffice = officeFilter.value;
 
-      const filtered = teachers.filter(teacher => {
-        const matchesKeyword =
-          teacher.name.toLowerCase().includes(keyword) ||
-          teacher.subject.toLowerCase().includes(keyword);
+// =====================================
+// 6. 선택한 선생님의 위치 표시
+// =====================================
 
-        const matchesOffice =
-          selectedOffice === "전체" ||
-          teacher.office === selectedOffice;
+function showTeacherLocation(teacher) {
 
-        return matchesKeyword && matchesOffice;
+  const floor = officeFloors[teacher.office];
+
+  teacherList.style.display = "none";
+
+  selectedResult.style.display = "block";
+
+  const imagePath = `floor${floor}.jpg`;
+
+  selectedResult.innerHTML = `
+
+    <div class="card">
+
+      <span class="tag">선택한 선생님</span>
+
+      <h3>${teacher.name} 선생님</h3>
+
+      <p>담당 과목: ${teacher.subject}</p>
+
+      <p>소속: ${teacher.office}</p>
+
+      <div class="location-highlight">
+        본관 ${floor}층<br>
+        ${teacher.office}
+      </div>
+
+      <h3 style="margin-top:20px;">
+        해당 위치의 층별 배치도
+      </h3>
+
+      <img
+        class="map-image"
+        src="${imagePath}"
+        alt="본관 ${floor}층 배치도"
+        onerror="this.style.display='none';
+        document.getElementById('mapError').style.display='block';"
+      >
+
+      <div id="mapError" class="empty" style="display:none;">
+        배치도 사진을 찾을 수 없습니다.<br>
+        school-guide 폴더에 ${imagePath} 파일이 있는지 확인하세요.
+      </div>
+
+      <button class="back-button" id="backButton">
+        ← 검색 결과로 돌아가기
+      </button>
+
+    </div>
+
+  `;
+
+  document.getElementById("backButton")
+    .addEventListener("click", () => {
+
+      selectedResult.style.display = "none";
+      teacherList.style.display = "block";
+
+    });
+
+}
+
+
+// =====================================
+// 7. 층별 시설 안내
+// =====================================
+
+let selectedFloor = 1;
+
+const floorButtons =
+  document.getElementById("floorButtons");
+
+const facilityResult =
+  document.getElementById("facilityResult");
+
+
+function renderFloorButtons() {
+
+  floorButtons.innerHTML = [1,2,3,4,5].map(floor => `
+
+    <button
+      class="floor-button ${selectedFloor === floor ? "active" : ""}"
+      data-floor="${floor}"
+    >
+      ${floor}층
+    </button>
+
+  `).join("");
+
+  floorButtons.querySelectorAll("button")
+    .forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        selectedFloor = Number(button.dataset.floor);
+
+        renderFloorButtons();
+        renderFacility();
+
       });
 
-      const list = document.getElementById("teacherList");
+    });
 
-      if (filtered.length === 0) {
-        list.innerHTML =
-          '<div class="empty">검색 결과가 없습니다.</div>';
-        return;
-      }
+}
 
-      list.innerHTML = filtered.map(teacher => `
-        <div class="card">
-          <span class="tag">${teacher.office}</span>
-          <h3>${teacher.name} 선생님</h3>
-          <p>담당 과목: ${teacher.subject}</p>
-          <p>위치: ${teacher.location}</p>
-        </div>
-      `).join("");
-    }
 
-    teacherSearch.addEventListener("input", renderTeachers);
-    officeFilter.addEventListener("change", renderTeachers);
+function renderFacility() {
 
-    // 교무실 안내
-    function renderOffices() {
-      const offices = [
-        "1학년 교무실",
-        "2학년 교무실",
-        "3학년 교무실"
-      ];
+  const items = facilities[selectedFloor];
 
-      const list = document.getElementById("officeList");
+  facilityResult.innerHTML = `
 
-      list.innerHTML = offices.map(office => {
-        const members = teachers.filter(
-          teacher => teacher.office === office
-        );
+    <div class="card">
 
-        const names = members.length
-          ? members.map(teacher =>
-              `${teacher.name} (${teacher.subject})`
-            ).join(", ")
-          : "등록된 선생님 정보가 없습니다.";
+      <h3>본관 ${selectedFloor}층 시설</h3>
 
-        return `
-          <div class="card">
-            <h3>${office}</h3>
-            <p>${names}</p>
-          </div>
-        `;
-      }).join("");
-    }
+      <ul>
+        ${items.map(item => `<li>${item}</li>`).join("")}
+      </ul>
 
-    // 층별 시설 안내
-    function renderFloors() {
-      const buttons = document.getElementById("floorButtons");
+      <img
+        class="map-image"
+        src="floor${selectedFloor}.jpg"
+        alt="본관 ${selectedFloor}층 배치도"
+      >
 
-      buttons.innerHTML = Object.keys(facilities).map(floor => `
-        <button
-          class="floor-button"
-          data-floor="${floor}"
-        >
-          본관 ${floor}층
-        </button>
-      `).join("");
+    </div>
 
-      buttons.querySelectorAll("button").forEach(button => {
-        button.addEventListener("click", () => {
-          showFacilities(button.dataset.floor);
-        });
-      });
+  `;
 
-      showFacilities("1");
-    }
+}
 
-    function showFacilities(floor) {
-      const result = document.getElementById("facilityResult");
 
-      const items = facilities[floor] || [];
+// =====================================
+// 8. 최초 실행
+// =====================================
 
-      result.innerHTML = `
-        <div class="card">
-          <h3>본관 ${floor}층 시설</h3>
-          <ul class="facility-list">
-            ${items.map(item => `<li>${item}</li>`).join("")}
-          </ul>
-        </div>
-      `;
-    }
+renderTeachers();
+renderFloorButtons();
+renderFacility();
 
-    // 최초 실행
-    renderTeachers();
-    renderOffices();
-    renderFloors();
-
-  </script>
+</script>
 
 </body>
 </html>
